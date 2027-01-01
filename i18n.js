@@ -592,7 +592,7 @@ var DICT = {
 var LANGS = ['ru', 'en', 'ko'];
 var lang = 'ru';
 try {
-  var q = new URLSearchParams(location.search).get('lang');
+  var q = new URLSearchParams(location.search).get('lang'); if (q === 'kr') q = 'ko';
   if (LANGS.indexOf(q) > -1) { lang = q; localStorage.setItem('kin-lang', q); }
   else { var s = localStorage.getItem('kin-lang'); if (LANGS.indexOf(s) > -1) lang = s; }
 } catch (e) {}
@@ -632,7 +632,7 @@ function addSwitcher() {
   var bar = document.querySelector('.header-bar');
   if (!bar) return;
   var NAMES = { ru: 'Русский', en: 'English', ko: '한국어' };
-  var SHORT = { ru: 'RU', en: 'EN', ko: 'KO' };
+  var SHORT = { ru: 'RU', en: 'EN', ko: 'KR' };
   var globe = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
   var wrap = document.createElement('div');
   wrap.className = 'lang';
