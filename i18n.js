@@ -632,7 +632,7 @@ function addSwitcher() {
   var bar = document.querySelector('.header-bar');
   if (!bar) return;
   var NAMES = { ru: 'Русский', en: 'English', ko: '한국어' };
-  var SHORT = { ru: 'RU', en: 'EN', ko: 'KR' };
+  var SHORT = { ru: 'RU', en: 'EN', ko: 'KO' };
   var globe = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
   var wrap = document.createElement('div');
   wrap.className = 'lang';
