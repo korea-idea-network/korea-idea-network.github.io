@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Правила клуба 2027 — KIN · Korea Idea Network</title>
-<meta name="description" content="Правила клуба KIN на 2027 год: требования к участникам, два пути вступления, обязанности, система баллов и привилегии.">
+<meta name="description" content="Чем полезен клуб KIN, как вступить, обязательства участников, баллы, привилегии и правила 2027 года.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Правила клуба KIN 2027">
-<meta property="og:description" content="Требования, вступление, обязанности, баллы и привилегии участников KIN.">
+<meta property="og:description" content="С кем ты сделаешь следующий проект? Польза клуба, вступление, баллы и привилегии.">
 <meta property="og:image" content="https://korea-idea-network.github.io/img/og.jpg">
 <meta property="og:url" content="https://korea-idea-network.github.io/rules.html">
 <meta name="theme-color" content="#0A0F2C">
@@ -18,17 +18,40 @@
 <link rel="stylesheet" href="styles.css">
 <script src="script.js" defer></script>
 <style>
-.doc{background:var(--cream);border-radius:48px 48px 0 0;padding:72px 0 96px}
-.doc .wrap{max-width:960px}
-.doc h2{font:800 clamp(26px,3.4vw,40px)/1.1 Unbounded,sans-serif;margin:64px 0 16px;letter-spacing:-.01em}
+.doc{background:var(--cream);padding:72px 0 96px}
+.doc .wrap{max-width:1040px}
+.doc h2{font:800 clamp(26px,3.4vw,40px)/1.1 Unbounded,sans-serif;margin:72px 0 16px;letter-spacing:-.01em}
 .doc p,.doc li{font-size:17px;line-height:27px}
 .doc ul,.doc ol{padding-left:22px;display:grid;gap:8px}
-.toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
 .toc a{background:#fff;color:var(--ink);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px}
 .toc a:hover{background:var(--cobalt);color:#fff}
 .note{background:#fff;border-radius:24px;padding:24px 28px;margin:16px 0}
 .minus{color:#B3261E;font-weight:800}
 .plus{color:var(--cobalt);font-weight:800}
+/* Схемы: стрелки на компьютере, вертикально на телефоне */
+.flow{list-style:none;padding:0;margin:20px 0;display:grid;gap:44px;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column}
+.flow>li{position:relative;background:#fff;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.flow>li b.n{font:800 30px/1 Unbounded,sans-serif;color:var(--cobalt)}
+.flow>li h3{font:700 19px/1.2 Unbounded,sans-serif;margin:0}
+.flow>li p{margin:0;font-size:15px;line-height:23px;color:var(--muted)}
+.flow>li:not(:last-child)::after{content:"→";position:absolute;right:-34px;top:50%;transform:translateY(-50%);font:800 26px Manrope,sans-serif;color:var(--orange)}
+.flow.dark>li{background:var(--ink-2);color:#fff}
+.flow.dark>li p{color:var(--muted-dark)}
+.flow.dark>li b.n{color:var(--orange)}
+@media (max-width:820px){
+  .flow{grid-auto-flow:row;grid-template-columns:1fr;gap:40px}
+  .flow>li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-36px;transform:translateX(-50%)}
+}
+.paths{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.doc .flow{padding:0}
+.levels{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.levels{grid-template-columns:1fr}}
+.merge{text-align:center;margin:14px 0 0;font-weight:800;color:var(--ink)}
+.merge span{display:block;font:800 28px Manrope,sans-serif;color:var(--orange);line-height:1}
+.minimum{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:20px 0}
+.minimum .tile b{font:800 clamp(56px,7vw,80px)/1 Unbounded,sans-serif}
 </style>
 </head>
 <body>
@@ -50,94 +73,101 @@
 </header>
 
 <main>
-<section style="padding:28px 0 48px">
+<!-- НАЧАЛО: польза клуба и ИИ -->
+<section style="padding:28px 0 14px">
 <div class="wrap">
-<div class="hero-main" style="border-radius:36px">
+<div class="hero-main">
 <div class="hero-ring" aria-hidden="true"></div>
-<span class="tag" style="background:var(--orange);color:var(--ink);align-self:flex-start">Действуют с 1 января 2027</span>
-<h1 style="font:800 clamp(40px,7vw,96px)/.95 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;position:relative">Правила<br><span style="color:var(--orange-soft)">клуба KIN</span></h1>
-<p style="margin:0;max-width:680px;font-size:19px;line-height:1.55;position:relative">KIN — экосистема специалистов, где всё строится на равном энергообмене: каждый не только получает, но и отдаёт. Правила защищают тех, кто вкладывается в клуб, и дают им приоритет в проектах, клиентах и коллаборациях.</p>
-<nav class="toc" aria-label="Содержание" style="position:relative">
-<a href="#entry">Вступление</a><a href="#duties">Обязанности</a><a href="#points">Баллы</a><a href="#levels">Привилегии</a><a href="#report">Отчётник</a><a href="#exclusion">Исключение</a>
-</nav>
+<span class="tag" style="background:var(--orange);color:var(--ink);align-self:flex-start">Правила клуба 2027</span>
+<h1 style="font:800 clamp(38px,6.4vw,88px)/.98 Unbounded,sans-serif;letter-spacing:-.03em;margin:0">С кем ты сделаешь<br><span style="color:var(--orange-soft)">следующий проект?</span></h1>
+<p style="margin:0;max-width:700px;font-size:19px;line-height:1.55">KIN — клуб digital-специалистов в Корее, где всё строится на равном энергообмене: ты получаешь помощь и делишься опытом. Вот что это значит на практике.</p>
 </div>
+<div class="bento" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+<div class="tile" style="background:var(--violet);color:#fff"><span class="num" style="font:800 14px Unbounded,sans-serif;color:var(--orange-pale)">01</span><h3>Найди команду для съёмки</h3><p>Фотограф, видеограф, монтажёр и дизайнер для общего кейса — в одном чате.</p></div>
+<div class="tile" style="background:var(--orange);color:var(--ink)"><span class="num" style="font:800 14px Unbounded,sans-serif">02</span><h3>Обсуди рынок Кореи</h3><p>Спроси тех, кто уже работает с корейскими клиентами и знает местные правила.</p></div>
+<div class="tile" style="background:#fff"><span class="num" style="font:800 14px Unbounded,sans-serif;color:var(--cobalt)">03</span><h3>Узнай о заказах партнёров</h3><p style="color:var(--muted)">Проекты от партнёров клуба первыми видят активные участники.</p></div>
+</div>
+<div class="tile" style="margin-top:14px;background:var(--ink-2);color:#fff;padding:32px;flex-direction:row;flex-wrap:wrap;gap:20px;align-items:center">
+<span class="tag" style="background:var(--cobalt);color:#fff">ИИ в KIN</span>
+<p style="flex:1 1 520px;font-size:17px;line-height:27px;color:#fff">В KIN мы используем ИИ в повседневной работе клуба. Сейчас разрабатываем платформу KIN. Планируем собрать в одном месте каталог специалистов, вакансии, тематические чаты, расписание и баллы активности.</p>
+</div>
+<nav class="toc" aria-label="Содержание" style="margin-top:20px">
+<a href="#entry">Вступление</a><a href="#duties">Обязательства</a><a href="#points">Баллы</a><a href="#levels">Привилегии</a><a href="#report">Отчёт</a><a href="#exclusion">Исключение</a>
+</nav>
 </div>
 </section>
 
-<section class="doc">
+<!-- СЕРЕДИНА: условия участия -->
+<section class="doc round-top" style="margin-top:28px">
 <div class="wrap">
 
-<p style="margin-top:0">С 2027 года в KIN остаются только те, кто реально участвует. Просто «посидеть» в клубе не получится. На клуб достаточно выделять 1–2 часа в неделю.</p>
-
-<h2 id="entry">Вступление</h2>
-<p>В клуб принимаются специалисты, которые уже зарабатывают своим навыком. Новички без опыта и портфолио не принимаются: клуб не обучает профессии с нуля.</p>
+<h2 id="entry" style="margin-top:0">Как вступить</h2>
+<p>В клуб принимаются специалисты, которые уже зарабатывают своим навыком. Клуб не обучает профессии с нуля.</p>
 <div class="note">
 <p style="margin:0 0 8px"><strong>Требования к кандидату</strong></p>
 <ul style="margin:0">
 <li>Опыт в digital-профессии от 1 года, подтверждённый кейсами.</li>
 <li>Портфолио, сайт или аккаунт с работами. Личный блог как хобби не считается.</li>
 <li>Проживание в Корее.</li>
-<li>Готовность выделять клубу 1–2 часа в неделю и соблюдать правила.</li>
+<li>Готовность уделять клубу 1–2 часа в неделю и соблюдать правила.</li>
 </ul>
 </div>
-<p><strong>Два пути вступления.</strong> В обоих случаях нужна анкета — отбор идёт по портфолио и кейсам.</p>
-<ul>
-<li><strong>По приглашению.</strong> Активный участник клуба рекомендует кандидата и сам сообщает об этом Алёне. Рекомендация не отменяет требований к опыту.</li>
-<li><strong>С членским взносом 50 000 ₩.</strong> Разово и без возврата: это не подписка, а вход в связи. Реквизиты приходят после одобрения анкеты.</li>
-</ul>
-<p><strong>Этапы отбора</strong></p>
-<ol>
-<li>Анкета: портфолио, кейсы с цифрами, чем кандидат может быть полезен клубу.</li>
-<li>Проверка анкеты: Алёна смотрит портфолио и кейсы. Ответ — в течение 24–72 часов в Telegram.</li>
-<li>Новый участник — на равных условиях со всеми: за квартал нужно набрать минимум 10 баллов.</li>
-</ol>
-<p><a class="btn btn-dark" href="https://is.gd/kin_join" target="_blank" rel="noopener" data-track="apply_rules">Заполнить анкету →</a></p>
 
-<h2 id="duties">Обязанности участника</h2>
-<p>Каждый участник выполняет базовые условия. Без них членство в клубе не сохраняется.</p>
+<h3 style="font:800 22px Unbounded,sans-serif;margin:32px 0 14px">Два пути вступления</h3>
+<div class="paths">
+<div class="tile" style="background:var(--ink);color:#fff"><span class="tag" style="background:var(--cobalt);color:#fff;align-self:flex-start">Путь 1</span><h3 style="font-size:24px">По приглашению</h3><p style="color:var(--muted-dark)">Активный участник рекомендует тебя и сам сообщает об этом Алёне. Требования к опыту сохраняются.</p></div>
+<div class="tile" style="background:var(--cobalt);color:#fff"><span class="tag" style="background:var(--orange);color:var(--ink);align-self:flex-start">Путь 2</span><h3 style="font-size:24px">Со взносом 50 000 вон</h3><p>Взнос разовый и невозвратный. Реквизиты приходят после одобрения анкеты. Подписки нет.</p></div>
+</div>
+<p class="merge"><span aria-hidden="true">↓</span>Оба пути ведут к одной схеме. Анкета и отбор обязательны для всех.</p>
+<ol class="flow">
+<li><b class="n">01</b><h3>Анкета</h3><p>Покажи портфолио, кейсы с цифрами и расскажи, чем поможешь клубу.</p></li>
+<li><b class="n">02</b><h3>Проверка</h3><p>Алёна изучит материалы и ответит в Telegram в течение 24–72 часов.</p></li>
+<li><b class="n">03</b><h3>После вступления</h3><p>Для всех действует общий минимум — 10 баллов за квартал.</p></li>
+</ol>
+<p style="text-align:center"><a class="btn btn-dark" href="https://is.gd/kin_join" target="_blank" rel="noopener" data-track="apply_rules">Заполнить анкету →</a></p>
+
+<h2 id="duties">Обязательства участника</h2>
+<p>Это базовые условия членства. Без них участие в клубе не сохраняется.</p>
 <ol>
-<li><strong>Представиться в общем чате</strong> в первые 3 дня по шаблону из закрепа: имя и город, чем занимаешься, за чем к тебе можно обратиться, что ищешь в клубе, ссылка на портфолио.</li>
-<li><strong>Быть на связи:</strong> отвечать на личные сообщения организатора в течение 72 часов. Достаточно короткого ответа.</li>
-<li><strong>Выделять клубу минимум 1–2 часа в неделю:</strong> читать обновления и дайджест, проявлять инициативу, просить или оказывать помощь. При высокой загруженности — говорить об этом открыто.</li>
-<li><strong>Приходить на встречи</strong> или заранее предупреждать, что не получится. Минимум 1 событие в месяц: офлайн-встреча, созвон или мастер-класс.</li>
-<li><strong>Влиять на развитие и медийность клуба:</strong> после встреч делиться сторис или рилс с отметкой @korea_idea_network и @kim.allyona и присылать ссылку в отчётник в течение 3 дней.</li>
-<li><strong>Заполнить профиль с портфолио</strong> на платформе KIN, когда придёт приглашение.</li>
+<li><strong>Знакомство в общем чате</strong> в первые 3 дня по шаблону из закрепа: имя и город, чем занимаешься, за чем к тебе можно обратиться, что ищешь в клубе, ссылка на портфолио.</li>
+<li><strong>Связь:</strong> отвечай на личные сообщения организатора в течение 72 часов. Достаточно короткого ответа.</li>
+<li><strong>1–2 часа в неделю на клуб:</strong> читай обновления и дайджест, проявляй инициативу, проси о помощи или помогай другим. Если загрузка высокая, просто скажи об этом.</li>
+<li><strong>Встречи:</strong> минимум 1 событие в месяц — офлайн-встреча, созвон или мастер-класс. Не получается прийти — предупреди заранее.</li>
+<li><strong>Медийность клуба:</strong> после встреч делись сторис или рилс с отметкой @korea_idea_network и @kim.allyona и присылай ссылку в отчёт в течение 3 дней.</li>
+<li><strong>Профиль на платформе KIN:</strong> заполни его с портфолио, когда придёт приглашение.</li>
 </ol>
 
 <h2 id="points">Система баллов</h2>
-<p>За каждое полезное действие участник получает баллы, за нарушения — теряет. Баллы начисляются каждый месяц, ведутся в таблице активности и суммируются за год.</p>
+<p>За полезные действия начисляются баллы, за нарушения — списываются. Баллы считаются каждый месяц, ведутся в таблице активности и суммируются за год.</p>
+<div class="minimum">
+<div class="tile" style="background:var(--cobalt);color:#fff"><b>10</b><h3>баллов за квартал</h3><p>Меньше 10 — зона риска: Алёна пишет тебе, и если нет ответа или действий, участие прекращается.</p></div>
+<div class="tile" style="background:var(--violet);color:#fff"><b>40</b><h3>баллов за год</h3><p>Минимум, чтобы оставаться действующим участником клуба.</p></div>
+</div>
 <div class="table-box table-light">
 <table>
 <thead><tr><th>Действие</th><th>Баллы</th><th>Как подтверждается</th></tr></thead>
 <tbody>
-<tr><td>Представился в чате по шаблону</td><td class="plus">+2 (один раз)</td><td>Сообщение в общем чате</td></tr>
-<tr><td>Пришёл на офлайн-встречу</td><td class="plus">+5</td><td>Отметка присутствия</td></tr>
-<tr><td>Был на онлайн-созвоне или мастер-классе</td><td class="plus">+5</td><td>Список участников созвона</td></tr>
-<tr><td>Сторис с отметкой клуба</td><td class="plus">+1</td><td>Ссылка в отчётнике</td></tr>
-<tr><td>Рилс или пост о встрече с отметкой клуба</td><td class="plus">+5</td><td>Ссылка в отчётнике</td></tr>
-<tr><td>Заполнил анкету обратной связи</td><td class="plus">+3</td><td>Ответ в форме</td></tr>
-<tr><td>Помог участнику советом, контактом</td><td class="plus">+2 (до 10 в месяц)</td><td>Сообщение в чате</td></tr>
-<tr><td>Предложил идею, которую взяли в работу</td><td class="plus">+5</td><td>Тема «Идеи и предложения»</td></tr>
-<tr><td>Участвовал в коллабе или совместном проекте</td><td class="plus">+10</td><td>Отчёт по проекту</td></tr>
-<tr><td>Провёл мастер-класс или созвон-обучение</td><td class="plus">+10</td><td>Расписание клуба</td></tr>
-<tr><td>Привёл нового участника, прошедшего отбор</td><td class="plus">+5</td><td>Анкета новичка</td></tr>
-<tr><td>Проигнорировал личное сообщение организатора</td><td class="minus">−5</td><td>Переписка</td></tr>
-<tr><td>Обещал прийти и не пришёл без предупреждения</td><td class="minus">−5</td><td>Отметка присутствия</td></tr>
-<tr><td>Не сдал отчёт после встречи в течение 3 дней</td><td class="minus">−5</td><td>Отчётник</td></tr>
+<tr><td>Знакомство в чате по шаблону</td><td class="plus">+2 (один раз)</td><td>Сообщение в общем чате</td></tr>
+<tr><td>Офлайн-встреча</td><td class="plus">+5</td><td>Отметка присутствия</td></tr>
+<tr><td>Онлайн-созвон или мастер-класс</td><td class="plus">+5</td><td>Список участников созвона</td></tr>
+<tr><td>Сторис с отметкой клуба</td><td class="plus">+1</td><td>Ссылка в отчёте</td></tr>
+<tr><td>Рилс или пост о встрече с отметкой клуба</td><td class="plus">+5</td><td>Ссылка в отчёте</td></tr>
+<tr><td>Анкета обратной связи</td><td class="plus">+3</td><td>Ответ в форме</td></tr>
+<tr><td>Помощь участнику советом или контактом</td><td class="plus">+2 (до 10 в месяц)</td><td>Сообщение в чате</td></tr>
+<tr><td>Идея, которую взяли в работу</td><td class="plus">+5</td><td>Тема «Идеи и предложения»</td></tr>
+<tr><td>Участие в коллабе или совместном проекте</td><td class="plus">+10</td><td>Отчёт по проекту</td></tr>
+<tr><td>Мастер-класс или созвон-обучение от тебя</td><td class="plus">+10</td><td>Расписание клуба</td></tr>
+<tr><td>Новый участник по твоей рекомендации, прошедший отбор</td><td class="plus">+5</td><td>Анкета новичка</td></tr>
+<tr><td>Нет ответа на личное сообщение организатора</td><td class="minus">−5</td><td>Переписка</td></tr>
+<tr><td>Неявка без предупреждения после обещания прийти</td><td class="minus">−5</td><td>Отметка присутствия</td></tr>
+<tr><td>Отчёт после встречи не сдан за 3 дня</td><td class="minus">−5</td><td>Отчёт</td></tr>
 </tbody>
 </table>
-</div>
-<div class="note">
-<p style="margin:0 0 8px"><strong>Минимум для участия</strong></p>
-<ul style="margin:0">
-<li>10 баллов за каждый квартал. Меньше 10 — зона риска: Алёна пишет участнику, и если ответа или действий нет — исключение из клуба.</li>
-<li>40 баллов за год, чтобы остаться действующим участником.</li>
-</ul>
 </div>
 
 <h2 id="levels">Привилегии активных участников</h2>
 <p>Баллы за год суммируются, и с каждым уровнем открываются новые возможности клуба.</p>
-<div class="bento" style="margin-top:20px">
+<div class="bento levels" style="margin-top:20px">
 <div class="tile" style="background:#fff"><span class="tag" style="background:#EEF1FF;color:var(--cobalt);align-self:flex-start">от 10 / 40</span><h3>Участник</h3><p style="color:var(--muted)">Чат, встречи и мероприятия клуба.</p></div>
 <div class="tile" style="background:var(--cobalt);color:#fff"><span class="tag" style="background:#fff;color:var(--cobalt);align-self:flex-start">от 20 / 80</span><h3>Активный</h3><p>Вакансии и закрытые встречи, приоритетная запись на мероприятия с ограниченным числом мест.</p></div>
 <div class="tile" style="background:var(--violet);color:#fff"><span class="tag" style="background:#fff;color:#5B2FC9;align-self:flex-start">от 50 / 200</span><h3>Ядро</h3><p>Скидки на платные мероприятия, приоритет в клиентах, коллаборациях и совместных проектах.</p></div>
@@ -145,32 +175,47 @@
 </div>
 <p style="color:var(--muted);font-size:15px">Баллы указаны за квартал / за год. В конце года лучших участников награждают на итоговом мероприятии.</p>
 
-<h2 id="report">Отчётник после встреч</h2>
-<p>После каждой встречи участник сдаёт отчёт через анкету-отчётник в течение 3 дней. Без отчёта баллы за контент не начисляются.</p>
-<ol>
+<h2 id="report">Отчёт после встречи</h2>
+<p>Без отчёта баллы за контент не начисляются.</p>
+<ol class="flow">
+<li><b class="n">01</b><h3>Встреча</h3><p>Приходишь на событие и снимаешь сторис, рилс или пост с отметкой @korea_idea_network.</p></li>
+<li><b class="n">02</b><h3>Отчёт за 3 дня</h3><p>Заполняешь анкету-отчёт: ссылка на контент, для сторис — скриншот, ведь сторис исчезают через сутки.</p></li>
+<li><b class="n">03</b><h3>Баллы</h3><p>Ответы попадают в таблицу, и организатор начисляет баллы за контент и обратную связь.</p></li>
+</ol>
+<div class="note">
+<p style="margin:0 0 8px"><strong>Вопросы отчёта</strong></p>
+<ol style="margin:0">
 <li>Имя и ник в Telegram.</li>
 <li>Какое событие: дата и формат.</li>
-<li>Ссылка на сторис, рилс или пост с отметкой @korea_idea_network. Для сторис — скриншот: они исчезают через 24 часа.</li>
-<li>Отзыв: чего ожидал, что получил, что нового узнал, чем зарядился, что забрал для себя.</li>
-<li>С кем из участников договорился о коллабе или продолжении общения.</li>
-<li>Идеи и предложения для следующих встреч.</li>
+<li>Ссылка на сторис, рилс или пост с отметкой @korea_idea_network.</li>
+<li>Чего ждёшь от встречи, что в итоге получаешь, что нового узнаёшь и что забираешь для себя?</li>
+<li>С кем планируешь продолжить общение или начать общий проект?</li>
+<li>Какие идеи есть для следующих встреч?</li>
 </ol>
+</div>
 
 <h2 id="exclusion">Исключение из клуба</h2>
-<p>Три проигнорированных личных сообщения от организатора — исключение из клуба. Сообщение считается проигнорированным, если на него нет ответа в течение 72 часов. После второго игнорирования участник получает предупреждение.</p>
+<p>Сообщение считается проигнорированным, если на него нет ответа в течение 72 часов. Каждый такой случай фиксируется в таблице активности.</p>
+<ol class="flow dark">
+<li><b class="n">01</b><h3>Первое сообщение без ответа</h3><p>Фиксируется в таблице, −5 баллов.</p></li>
+<li><b class="n">02</b><h3>Второе — предупреждение</h3><p>Организатор пишет и предупреждает об исключении.</p></li>
+<li><b class="n">03</b><h3>Третье — исключение</h3><p>Организатор сообщает о решении и удаляет из чата.</p></li>
+</ol>
 <p><strong>Другие основания:</strong></p>
 <ul>
-<li>Не представился в чате в течение 7 дней после вступления.</li>
+<li>Нет знакомства в чате в течение 7 дней после вступления.</li>
 <li>Меньше 10 баллов за квартал и нет ответа или действий после сообщения Алёны.</li>
 <li>Реклама и спам без согласования, грубость, нарушение договорённостей с другими участниками.</li>
 <li>Переезд из Кореи без планов вернуться: клуб только для тех, кто живёт в Корее.</li>
 </ul>
-<p>Организатор пишет участнику о решении и удаляет его из чата. Вернуться можно через 3 месяца, заново пройдя отбор.</p>
+<p>Вернуться можно через 3 месяца, заново пройдя отбор.</p>
 
-<div class="cta" style="margin-top:64px">
+<!-- ФИНАЛ: приглашение -->
+<div class="cta" style="margin-top:72px">
 <div class="cta-blob" aria-hidden="true"></div>
 <div class="cta-dot" aria-hidden="true"></div>
-<h2 style="margin:0 0 20px">Готов(а) играть<br><span>по этим правилам?</span></h2>
+<p style="position:relative;margin:0 auto 20px;max-width:640px;font-size:19px;line-height:1.55">Сегодня ты помогаешь с кейсом, завтра вместе собираем команду для съёмки. Так в KIN растёт каждый.</p>
+<h2 style="margin:0 0 28px">Сыграем<br><span>по этим правилам?</span></h2>
 <a class="btn btn-orange" href="https://is.gd/kin_join" target="_blank" rel="noopener" data-track="apply_rules_final" style="position:relative;min-height:60px;font-size:17px">Подать заявку →</a>
 </div>
 
