@@ -149,3 +149,11 @@ details p{color:var(--muted);line-height:24px;margin:12px 0 0}
 .contact small{font:600 13px Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
 .contact h3{font-size:26px}
 .photo .ph{color:#fff}
+
+/* Правки 01.01: цифры и контакты */
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.stats{grid-template-columns:1fr}}
+.stat-xl{font-size:clamp(64px,7vw,88px)!important;line-height:1}
+.stat-xl small{font:800 24px Unbounded,sans-serif;opacity:.85}
+.contact{min-width:0}
+.contact h3{font-size:clamp(16px,1.55vw,21px)!important;letter-spacing:-.01em;overflow-wrap:anywhere;line-height:1.2}
