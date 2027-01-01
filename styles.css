@@ -157,3 +157,15 @@ details p{color:var(--muted);line-height:24px;margin:12px 0 0}
 .stat-xl small{font:800 24px Unbounded,sans-serif;opacity:.85}
 .contact{min-width:0}
 .contact h3{font-size:clamp(16px,1.55vw,21px)!important;letter-spacing:-.01em;overflow-wrap:anywhere;line-height:1.2}
+
+/* Переключатель языка */
+.lang-switch{display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--line-dark);margin-left:auto;margin-right:8px}
+.lang-switch button{all:unset;cursor:pointer;min-width:34px;height:32px;padding:0 8px;border-radius:999px;text-align:center;color:#fff;font:800 12px Manrope,'Noto Sans KR',sans-serif;letter-spacing:.04em}
+.lang-switch button[aria-pressed="true"]{background:var(--orange,#FF8A1F);color:#111}
+.lang-switch button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media (max-width:900px){.lang-switch{margin-left:auto}}
+html[lang="ko"] body{word-break:keep-all}
+html[lang="ko"] body, html[lang="ko"] button, html[lang="ko"] .btn{font-family:Manrope,'Noto Sans KR',sans-serif}
+.contact h3.contact-email{font-size:clamp(15px,1.3vw,18px)!important;overflow-wrap:normal;word-break:normal}
+.contacts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.contacts-grid{grid-template-columns:1fr}}

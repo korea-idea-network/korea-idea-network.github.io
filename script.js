@@ -29,6 +29,8 @@ const EVENTS = [
 ];
 
 /* ============ КОД (ниже менять не нужно) ============ */
+const T = window.KIN_T || (x => x);
+EVENTS.forEach(ev => { ev.date = T(ev.date); ev.title = T(ev.title); ev.text = T(ev.text); });
 
 // Google Analytics
 if (GA_ID && !GA_ID.includes('XXXX')) {
@@ -50,7 +52,7 @@ function placeholder(img, label) {
   const swap = () => {
     const d = document.createElement('div');
     d.className = 'ph';
-    d.textContent = label || 'Фото скоро появится';
+    d.textContent = label || T('Фото скоро появится');
     img.replaceWith(d);
   };
   if (img.complete && img.naturalWidth === 0) swap();
@@ -62,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Клики по кнопкам «Подать заявку» и Instagram
   document.querySelectorAll('[data-track]').forEach(a => {
-    a.addEventListener('click', () => track(a.dataset.track.startsWith('apply') ? 'apply_click' : 'instagram_click', { place: a.dataset.track }));
+    a.addEventListener('click', () => track(a.dataset.track.startsWith('apply') ? 'apply_click' : a.dataset.track.startsWith('email') ? 'email_click' : 'instagram_click', { place: a.dataset.track }));
   });
 
   // Карточки встреч
@@ -82,12 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
     b.innerHTML =
       '<div class="cover" style="background:' + ev.color + '">' +
         '<img src="img/' + ev.photos[0] + '" alt="' + ev.title + '">' +
-        '<span class="count"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg>' + ev.photos.length + ' фото</span>' +
+        '<span class="count"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="4"/></svg>' + ev.photos.length + ' ' + T('фото') + '</span>' +
       '</div>' +
       '<div class="event-body">' +
         '<span class="tag" style="background:' + ev.tagBg + ';color:' + ev.tagColor + '">' + ev.date + '</span>' +
         '<h3>' + ev.title + '</h3><p style="color:var(--muted)">' + ev.text + '</p>' +
-        '<span class="more">Смотреть фото →</span>' +
+        '<span class="more">' + T('Смотреть фото →') + '</span>' +
       '</div>';
     const cover = b.querySelector('.cover img');
     cover.addEventListener('error', () => cover.remove(), { once: true });
@@ -105,12 +107,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ev.photos.forEach((p, i) => {
       const t = document.createElement('button');
       t.type = 'button';
-      t.setAttribute('aria-label', 'Открыть фото ' + (i + 1));
+      t.setAttribute('aria-label', T('Открыть фото') + ' ' + (i + 1));
       const im = document.createElement('img');
       im.loading = 'lazy';
       im.src = 'img/' + p;
-      im.alt = ev.title + ', фото ' + (i + 1);
-      placeholder(im, 'Фото ' + (i + 1));
+      im.alt = ev.title + ', ' + T('Фото') + ' ' + (i + 1);
+      placeholder(im, T('Фото') + ' ' + (i + 1));
       t.appendChild(im);
       t.addEventListener('click', () => openLightbox(ev, i));
       gThumbs.appendChild(t);
@@ -131,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let cur = null, idx = 0, lastFocus = null;
   function show() {
     lbImg.src = 'img/' + cur.photos[idx];
-    lbImg.alt = cur.title + ', фото ' + (idx + 1);
+    lbImg.alt = cur.title + ', ' + T('Фото') + ' ' + (idx + 1);
     lbCap.textContent = cur.title + ' · ' + (idx + 1) + ' / ' + cur.photos.length;
   }
   function openLightbox(ev, i) {
