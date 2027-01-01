@@ -44,7 +44,7 @@ var DICT = {
 "Профессия знакомит. Ценности удерживают.": "Work brings us together. Values keep us together.",
 "участников в клубе": "members in the club",
 "человек на первой живой встрече": "people at our first in-person meetup",
-"из 10": "out of 10",
+"из 10": "/ 10",
 "средняя оценка встреч клуба участниками": "average rating of club meetups by members",
 "по-английски «свои, родные по духу»": "in English: “your people, kindred spirits”",
 "по-корейски «длинный»: мы вдолгую": "in Korean: “long” — we’re here for the long run",
@@ -631,28 +631,49 @@ window.KIN_TRANSLATE = translateTree;
 function addSwitcher() {
   var bar = document.querySelector('.header-bar');
   if (!bar) return;
-  var box = document.createElement('div');
-  box.className = 'lang-switch';
-  box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', 'Language');
-  [['ru', 'RU'], ['en', 'EN'], ['ko', '한']].forEach(function (l) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = l[1];
-    b.setAttribute('aria-pressed', l[0] === lang ? 'true' : 'false');
-    b.title = { ru: 'Русский', en: 'English', ko: '한국어' }[l[0]];
-    b.addEventListener('click', function () {
-      if (l[0] === lang) return;
-      try { localStorage.setItem('kin-lang', l[0]); } catch (e) {}
-      if (typeof window.gtag === 'function') gtag('event', 'language_change', { language: l[0] });
+  var NAMES = { ru: 'Русский', en: 'English', ko: '한국어' };
+  var SHORT = { ru: 'RU', en: 'EN', ko: 'KO' };
+  var globe = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>';
+  var wrap = document.createElement('div');
+  wrap.className = 'lang';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'lang-btn';
+  btn.setAttribute('aria-haspopup', 'true');
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', 'Language: ' + NAMES[lang]);
+  btn.innerHTML = globe + '<span>' + SHORT[lang] + '</span><svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var menu = document.createElement('div');
+  menu.className = 'lang-menu';
+  menu.hidden = true;
+  LANGS.forEach(function (l) {
+    var o = document.createElement('button');
+    o.type = 'button';
+    o.setAttribute('lang', l);
+    o.setAttribute('aria-current', l === lang ? 'true' : 'false');
+    o.innerHTML = '<b>' + SHORT[l] + '</b>' + NAMES[l];
+    o.addEventListener('click', function () {
+      if (l === lang) { close(); return; }
+      try { localStorage.setItem('kin-lang', l); } catch (e) {}
+      if (typeof window.gtag === 'function') gtag('event', 'language_change', { language: l });
       var u = new URL(location.href);
       u.searchParams.delete('lang');
       location.replace(u.toString());
     });
-    box.appendChild(b);
+    menu.appendChild(o);
   });
-  var cta = bar.querySelector('.btn');
-  bar.insertBefore(box, cta);
+  function close() { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var open = menu.hidden;
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  wrap.appendChild(btn);
+  wrap.appendChild(menu);
+  bar.insertBefore(wrap, bar.querySelector('.btn'));
 }
 
 document.addEventListener('DOMContentLoaded', function () {
